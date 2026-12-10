@@ -26,4 +26,6 @@ pub enum Error {
     InvalidFxmssStructure,
     /// No WOTS+C counter yielded the required sum. Practically impossible.
     WotsCGrindExhausted,
+    /// The context is longer than 255 bytes.
+    ContextTooLong,
 }

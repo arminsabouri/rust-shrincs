@@ -21,3 +21,25 @@ fn keygen() {
         assert_eq!(shrincs_pubkey_from_seckey(&seckey), pubkey);
     }
 }
+
+#[test]
+fn signatures_valid() {
+    for (i, row) in rows(include_str!("vectors/signatures_valid.csv")).enumerate() {
+        let seckey = unhex(row[0]);
+        let (pubkey, message, ctx) = (
+            hex::decode(row[1]).unwrap(),
+            hex::decode(row[2]).unwrap(),
+            hex::decode(row[3]).unwrap(),
+        );
+        let opt_rand: Option<[u8; 16]> = (!row[4].is_empty()).then(|| unhex(row[4]));
+        let state_ctr = (!row[5].is_empty()).then(|| row[5].parse().unwrap());
+
+        let signature =
+            shrincs_sign(&message, &ctx, &seckey, state_ctr, opt_rand.as_ref()).unwrap();
+        assert_eq!(hex::encode(&signature), row[6], "vector {i}");
+        assert!(
+            shrincs_verify(&message, &signature, &ctx, &pubkey),
+            "vector {i}"
+        );
+    }
+}
