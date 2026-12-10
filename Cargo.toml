@@ -1,0 +1,11 @@
+[package]
+name = "shrincs"
+version = "0.0.0"
+edition = "2024"
+description = "Experimental Rust implementation of the SHRINCS hash-based signature scheme"
+license = "MIT"
+keywords = ["bitcoin", "cryptography", "post-quantum", "signatures"]
+categories = ["cryptography"]
+rust-version = "1.85.0"
+
+[dependencies]
