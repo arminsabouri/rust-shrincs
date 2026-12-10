@@ -8,6 +8,7 @@ pub mod hash;
 pub mod params;
 pub mod utils;
 pub mod wots;
+pub mod xmss;
 
 #[cfg(test)]
 mod reference;
