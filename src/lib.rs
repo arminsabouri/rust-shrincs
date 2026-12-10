@@ -5,6 +5,7 @@
 
 pub mod address;
 pub mod fors;
+pub mod fxmss;
 pub mod hash;
 pub mod params;
 pub mod slh_dsa;
