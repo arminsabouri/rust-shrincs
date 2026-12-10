@@ -4,6 +4,7 @@
 //! Experimental. Function names mirror the reference implementation in `impl/shrincs.py`.
 
 pub mod address;
+pub mod hash;
 pub mod params;
 pub mod utils;
 
