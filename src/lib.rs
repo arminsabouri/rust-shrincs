@@ -11,3 +11,9 @@ pub mod wots;
 
 #[cfg(test)]
 mod reference;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Error {
+    /// No WOTS+C counter yielded the required sum. Practically impossible.
+    WotsCGrindExhausted,
+}
