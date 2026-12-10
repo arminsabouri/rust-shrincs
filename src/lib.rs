@@ -7,6 +7,7 @@ pub mod address;
 pub mod fors;
 pub mod hash;
 pub mod params;
+pub mod slh_dsa;
 pub mod utils;
 pub mod wots;
 pub mod xmss;
