@@ -7,6 +7,7 @@ pub mod address;
 pub mod hash;
 pub mod params;
 pub mod utils;
+pub mod wots;
 
 #[cfg(test)]
 mod reference;
