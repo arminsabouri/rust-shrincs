@@ -9,3 +9,6 @@ categories = ["cryptography"]
 rust-version = "1.85.0"
 
 [dependencies]
+
+[dev-dependencies]
+hex = "0.4.3"
