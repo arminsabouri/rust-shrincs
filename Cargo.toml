@@ -13,3 +13,8 @@ sha2 = "0.11.0"
 
 [dev-dependencies]
 hex = "0.4.3"
+
+# Signing runs millions of SHA-256 compressions; unoptimized sha2 makes the
+# tests crawl.
+[profile.dev.package.sha2]
+opt-level = 3
