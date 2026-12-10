@@ -2,3 +2,5 @@
 //! [shrincs-bip](https://github.com/SHRINCS/shrincs-bip).
 //!
 //! Experimental. Function names mirror the reference implementation in `impl/shrincs.py`.
+
+pub mod params;
