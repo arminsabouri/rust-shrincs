@@ -40,3 +40,18 @@ msrv:
 # Audit dependencies for known security advisories.
 audit:
     cargo audit
+
+# Path to a shrincs-bip checkout, the reference implementation.
+SHRINCS_BIP := env_var_or_default("SHRINCS_BIP", "../shrincs-bip")
+
+# Regenerate tests/vectors from the shrincs-bip reference.
+# Fails if the reference impl has local changes or the official vectors no
+# longer match their committed fingerprints.
+vectors:
+    git -C {{SHRINCS_BIP}} diff --quiet -- impl tools vectors
+    cd {{SHRINCS_BIP}} && python3 -m tools.gen_test_vectors
+    git -C {{SHRINCS_BIP}} diff --exit-code -- vectors
+    mkdir -p tests/vectors
+    cp {{SHRINCS_BIP}}/vectors/keygen.csv {{SHRINCS_BIP}}/vectors/signatures_valid.csv tests/vectors/
+    python3 tools/dump_reference.py {{SHRINCS_BIP}} > tests/vectors/reference.txt
+    git -C {{SHRINCS_BIP}} rev-parse HEAD > tests/vectors/SOURCE
